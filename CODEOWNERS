@@ -1,0 +1,5 @@
+# Specify code owners. Update to match your org teams.
+# Format: <path> <github-team-or-user>
+/backend/ @your-org/backend-team
+/frontend/ @your-org/frontend-team
+/.github/ @your-org/devops

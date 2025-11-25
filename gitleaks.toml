@@ -1,0 +1,6 @@
+title = "Gitleaks config"
+
+[[rules]]
+description = "Generic high entropy strings"
+regex = '''(?i)(api_key|secret|password|passwd|token)\s*[:=]\s*['"]?([A-Za-z0-9-_]{20,})['"]?'''
+tags = ["key", "secret"]

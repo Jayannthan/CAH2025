@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Simple commit-msg hook to require Conventional Commits (type(scope): subject)
+commit_msg_file="$1"
+commit_msg="$(cat "$commit_msg_file")"
+
+if ! echo "$commit_msg" | grep -E '^(feat|fix|docs|style|refactor|perf|test|chore)(\([a-z0-9_\-]+\))?:\s.+$' >/dev/null; then
+  echo "ERROR: Commit message does not follow Conventional Commits."
+  echo "Expected: type(scope): subject"
+  echo "Allowed types: feat, fix, docs, style, refactor, perf, test, chore"
+  exit 1
+fi
